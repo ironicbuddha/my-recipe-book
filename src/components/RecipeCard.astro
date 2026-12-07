@@ -31,6 +31,7 @@ const searchIndex = [
   recipe.serviceTarget,
   recipe.primaryIngredient,
   ...recipe.tags,
+  ...recipe.phaseSearchNames,
 ]
   .filter(Boolean)
   .join(' ')

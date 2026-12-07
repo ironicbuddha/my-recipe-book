@@ -1,6 +1,7 @@
 import {
   loadLibrary,
   phaseHeadingId,
+  recipePhaseSearchNames,
   renderContent,
   type CulinaryLibrary,
 } from './library';
@@ -18,6 +19,7 @@ export type RecipeEntry = {
   href: string;
   heroImageKey: string;
   phaseCount: number;
+  phaseSearchNames: string[];
   primaryIngredient?: string;
   serviceTarget?: string;
   slug: string;
@@ -34,6 +36,9 @@ export type RecipePhaseLink = { id: string; title: string };
 
 export function getAllRecipes(): RecipeEntry[] {
   const currentLibrary = library();
+  const titlesByIdentity = new Map(
+    currentLibrary.knowledge.map((entry) => [entry.identity, entry.title]),
+  );
   // Existing hero filenames follow legacy routes, not canonical identities.
   const legacyHeroKeys = new Map(
     currentLibrary.publisherRoutes.flatMap((route) =>
@@ -43,9 +48,6 @@ export function getAllRecipes(): RecipeEntry[] {
     ),
   );
   return currentLibrary.recipes.map((recipe) => {
-    const primaryIngredient = currentLibrary.entries.find(
-      (entry) => entry.identity === recipe.basisIngredient,
-    );
     return {
       identity: recipe.identity,
       version: recipe.version,
@@ -62,7 +64,8 @@ export function getAllRecipes(): RecipeEntry[] {
         recipe.identity.split('/')[1] ??
         '',
       phaseCount: getRecipePhases(recipe.body).length,
-      primaryIngredient: primaryIngredient?.title,
+      phaseSearchNames: recipePhaseSearchNames(recipe.body, titlesByIdentity),
+      primaryIngredient: titlesByIdentity.get(recipe.basisIngredient ?? ''),
       slug: recipe.identity.split('/')[1] ?? '',
       tags: recipe.tags,
       title: recipe.title,

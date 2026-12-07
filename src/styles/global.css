@@ -548,6 +548,10 @@ code {
   grid-template-columns: 1.25rem minmax(0, 1fr);
 }
 
+.recipe-card[hidden] {
+  display: none;
+}
+
 .recipe-card__thumb {
   aspect-ratio: 3 / 2;
   background: var(--color-surface-dim);

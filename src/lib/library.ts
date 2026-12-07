@@ -104,7 +104,7 @@ const DIRECTORY_TYPE: Record<string, ContentType> = {
 const IDENTITY_PATTERN =
   /^(recipe|ingredient|technique|principle|experiment)\/[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 const REF_PATTERN =
-  /\[[^\]]+\]\(ref:([a-z]+\/[a-z0-9]+(?:-[a-z0-9]+)*)(?:@(\d+))?\)/gu;
+  /\[([^\]]+)\]\(ref:([a-z]+\/[a-z0-9]+(?:-[a-z0-9]+)*)(?:@(\d+))?\)/gu;
 const RECIPE_FRONTMATTER = new Set([
   'title',
   'date',
@@ -489,8 +489,7 @@ export function renderContent(
   };
   const resolved = body.replace(
     REF_PATTERN,
-    (match, identity: string, version: string | undefined) => {
-      const label = match.slice(1, match.indexOf(']'));
+    (_match, label: string, identity: string, version: string | undefined) => {
       const isPublished =
         version === undefined
           ? published.has(identity)
@@ -2102,10 +2101,35 @@ function recipeFingerprint(source: SourceRecord): string {
 
 function referencesIn(body: string, startLine = 1): ContentReference[] {
   return [...body.matchAll(REF_PATTERN)].map((match) => ({
-    identity: match[1] ?? '',
+    identity: match[2] ?? '',
     line: startLine + body.slice(0, match.index).split(/\r?\n/u).length - 1,
-    version: match[2] ? Number(match[2]) : undefined,
+    version: match[3] ? Number(match[3]) : undefined,
   }));
+}
+
+/** Search the declared uses and applications in each Phase of a validated Recipe. */
+export function recipePhaseSearchNames(
+  body: string,
+  titlesByIdentity: ReadonlyMap<string, string>,
+): string[] {
+  const names = new Set<string>();
+  for (const section of body.split(/^## /mu)) {
+    if (!/^PHASE [A-Z]+ — /u.test(section)) continue;
+    const cells = [
+      ...tableAfter(section, 'Ingredient Uses').map((row) => row.Ingredient),
+      ...tableAfter(section, 'Technique Applications').map(
+        (row) => row.Technique,
+      ),
+    ];
+    for (const cell of cells) {
+      for (const [, label, identity] of (cell ?? '').matchAll(REF_PATTERN)) {
+        names.add(label);
+        const title = titlesByIdentity.get(identity);
+        if (title) names.add(title);
+      }
+    }
+  }
+  return [...names];
 }
 
 function tableAfter(

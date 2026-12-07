@@ -643,7 +643,7 @@ The Curator reviewed the evidence and retired this Candidate.
   });
 
   // Cold CI builds optimize the full image corpus before these assertions run.
-  it('renders migrated hero images on recipe pages and cards while preserving the no-image fallback', () => {
+  it('renders recipe pages and cards with hero fallbacks and searchable phase names', () => {
     const root = copyPilotLibrary();
     writeCanonicalRecipeWithoutHero(root);
 
@@ -689,6 +689,10 @@ The Curator reviewed the evidence and retired this Candidate.
     );
     expect(fallbackCard).toBeDefined();
     expect(fallbackCard).not.toContain('recipe-card__thumb');
+    const searchText = fallbackCard?.match(/data-search="([^"]*)"/u)?.[1];
+    expect(searchText).toContain('hero fallback pilot');
+    expect(searchText).toContain('jasmine rice');
+    expect(searchText).toContain('sauce emulsion');
   }, 300_000);
 
   it('accepts a canonical Recipe reference to an exact Superseded Recipe Version', () => {
