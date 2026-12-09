@@ -22,7 +22,7 @@ Oven-braise cubed chuck in toasted chile purée, then fold in black beans cooked
 | fresh-cooking-water | [Fresh cooking water](ref:ingredient/water) | 500 g | 100.00% | 500 g, adjusted as needed |
 | onion | [Onion](ref:ingredient/onion) | 30 g | 6.00% | Left in one piece |
 | garlic | [Garlic](ref:ingredient/garlic) | 5 g | 1.00% | Lightly crushed |
-| dried-epazote | Dried epazote | 0.2 g | 0.04% | approximately 0.2 g |
+| dried-epazote | [Dried epazote](ref:ingredient/dried-epazote) | 0.2 g | 0.04% | approximately 0.2 g |
 | fine-salt | [Fine salt](ref:ingredient/salt) | 2 g | 0.40% | Pressure-cooked black beans |
 
 ### Method
@@ -42,24 +42,34 @@ Timing depends on bean age and cooker pressure. Published starting ranges for so
 | beans | Drained black beans | Reserve for the finish. |
 | liquor | Reserved bean liquor | Reserve for the finish. |
 
-## PHASE B — TOASTED CHILE PURÉE
+## PHASE B — TOAST AND SOAK CHILES
 
 ### Ingredient Uses
 
 | Key | Ingredient | Quantity | Scaling | Use |
 | --- | --- | --- | --- | --- |
-| dried-ancho | [Dried ancho](ref:ingredient/dried-chili) | 15 g | 3.00% | Stemmed and deseeded approximately 15 g (1 pod) |
+| dried-ancho | [Ancho chile](ref:ingredient/ancho-chile) | 15 g | 3.00% | Stemmed and deseeded approximately 15 g (1 pod) |
 | dried-guajillo | [Dried guajillo](ref:ingredient/guajillo-chile) | 5 g | 1.00% | Stemmed and deseeded approximately 5 g (1 pod) |
-| dried-chipotle | [Dried chipotle](ref:ingredient/dried-chili) | 2 g | 0.40% | Stemmed approximately 2 g (½–1 pod) |
+| dried-chipotle | [Dried chipotle](ref:ingredient/dried-chipotle) | 2 g | 0.40% | Stemmed approximately 2 g (½–1 pod) |
 | hot-soaking-water | [Hot soaking water](ref:ingredient/water) | As needed | — | Toasted chile purée |
-| reserved-soaking-liquid-or-fresh-water-for-blending | [Reserved soaking liquid or fresh water for blending](ref:ingredient/water) | 50 g | 10.00% | 50–75 g |
 
 ### Method
 
 1. Toast chiles briefly in a dry pan over medium heat, turning until fragrant and pliable. Avoid blackening.
 2. Cover with hot water and soak for 20 min.
-3. Taste soaking liquid. Blend softened chiles with 50–75 g liquid to a smooth purée, using fresh water if the soaking liquid tastes bitter.
-4. Reserve all purée for the aromatic base. Chile pod weights are approximate, with heat adjusted to taste.
+
+## PHASE C — BLEND THE CHILES
+
+### Ingredient Uses
+
+| Key | Ingredient | Quantity | Scaling | Use |
+| --- | --- | --- | --- | --- |
+| reserved-soaking-liquid-or-fresh-water-for-blending | [Reserved soaking liquid or fresh water for blending](ref:ingredient/water) | 50 g | 10.00% | Start with 50 g and increase to 75 g (15.00%) as needed. |
+
+### Method
+
+1. Taste soaking liquid. Blend softened chiles with 50–75 g liquid to a smooth purée, using fresh water if the soaking liquid tastes bitter.
+2. Reserve all purée for the aromatic base. Chile pod weights are approximate, with heat adjusted to taste.
 
 ### Phase Outputs
 
@@ -67,7 +77,7 @@ Timing depends on bean age and cooker pressure. Published starting ranges for so
 | --- | --- | --- |
 | puree | Toasted chile purée | Reserve for the next phase. |
 
-## PHASE C — BEEF AND AROMATIC BASE
+## PHASE D — BEEF AND AROMATIC BASE
 
 ### Ingredient Uses
 
@@ -76,9 +86,9 @@ Timing depends on bean age and cooker pressure. Published starting ranges for so
 | beef-chuck | [Beef chuck](ref:ingredient/beef-chuck) | 500 g | 100.00% | Cut into 20–25 mm cubes |
 | fine-salt | [Fine salt](ref:ingredient/salt) | 6 g | 1.20% | Beef and aromatic base |
 | ground-black-pepper | [Ground black pepper](ref:ingredient/black-pepper) | 1.5 g | 0.30% | Beef and aromatic base |
-| beef-dripping-or-neutral-oil | [Beef dripping or neutral oil](ref:ingredient/neutral-oil) | 15 g | 3.00% | Beef and aromatic base |
+| beef-dripping-or-neutral-oil | [Beef dripping](ref:ingredient/beef-dripping) | 15 g | 3.00% | Or use [neutral oil](ref:ingredient/neutral-oil) for browning. |
 | onion | [Onion](ref:ingredient/onion) | 125 g | 25.00% | Finely diced |
-| red-pepper | Red pepper | 75 g | 15.00% | Finely diced |
+| red-pepper | [Red bell pepper](ref:ingredient/red-bell-pepper) | 75 g | 15.00% | Finely diced |
 | garlic | [Garlic](ref:ingredient/garlic) | 10 g | 2.00% | Finely chopped |
 | fresh-chilli | [Fresh chilli](ref:ingredient/fresh-red-chili) | 5 g | 1.00% | Finely chopped 5 g, adjusted to taste |
 | ground-cumin | [Ground cumin](ref:ingredient/cumin) | 4 g | 0.80% | Beef and aromatic base |
@@ -86,12 +96,6 @@ Timing depends on bean age and cooker pressure. Published starting ranges for so
 | smoked-paprika | [Smoked paprika](ref:ingredient/smoked-paprika) | 2.5 g | 0.50% | Beef and aromatic base |
 | dried-oregano | [Dried oregano](ref:ingredient/oregano) | 1.5 g | 0.30% | Beef and aromatic base |
 | tomato-paste | [Tomato paste](ref:ingredient/tomato-paste) | 20 g | 4.00% | Beef and aromatic base |
-
-### Phase Outputs Used
-
-| Phase Output | Use |
-| --- | --- |
-| Toasted chile purée | Use all of `puree`. |
 
 ### Method
 
@@ -104,6 +108,12 @@ Timing depends on bean age and cooker pressure. Published starting ranges for so
 7. Add tomato paste. Fry for 2–3 min until darkened.
 8. Add chile purée. Cook for 2 min, stirring frequently.
 
+### Phase Outputs Used
+
+| Phase Output | Use |
+| --- | --- |
+| Toasted chile purée | Use all of `puree`. |
+
 ### Phase Outputs
 
 | Key | Phase Output | Description |
@@ -111,7 +121,7 @@ Timing depends on bean age and cooker pressure. Published starting ranges for so
 | beef | Browned beef and juices | Reserve for the next phase. |
 | base | Aromatic base | Reserve for the next phase. |
 
-## PHASE D — OVEN BRAISE
+## PHASE E — OVEN BRAISE
 
 ### Ingredient Uses
 
@@ -125,13 +135,6 @@ Timing depends on bean age and cooker pressure. Published starting ranges for so
 | sugar | [Sugar](ref:ingredient/sugar) | 5 g | 1.00% | Oven braise |
 | additional-stock-or-water | [Additional stock or water](ref:ingredient/water) | As needed | — | Oven braise |
 
-### Phase Outputs Used
-
-| Phase Output | Use |
-| --- | --- |
-| Browned beef and juices | Use all of `beef`. |
-| Aromatic base | Use all of `base`. |
-
 ### Method
 
 1. Deglaze with a splash from the measured stock, scraping up browned residue. Add remaining stock.
@@ -140,29 +143,28 @@ Timing depends on bean age and cooker pressure. Published starting ranges for so
 4. Stir occasionally and add liquid if the sauce becomes too thick.
 5. Beef is ready when a fork slides in easily and cubes retain their shape. Continue cooking if chewy.
 
+### Phase Outputs Used
+
+| Phase Output | Use |
+| --- | --- |
+| Browned beef and juices | Use all of `beef`. |
+| Aromatic base | Use all of `base`. |
+
 ### Phase Outputs
 
 | Key | Phase Output | Description |
 | --- | --- | --- |
 | braise | Fork-tender beef in sauce | Reserve for the finish. |
 
-## PHASE E — FINISH
+## PHASE F — FINISH
 
 ### Ingredient Uses
 
 | Key | Ingredient | Quantity | Scaling | Use |
 | --- | --- | --- | --- | --- |
 | dark-chocolate | [Dark chocolate](ref:ingredient/dark-chocolate) | 6 g | 1.20% | Approximately 70% cocoa |
-| sherry-vinegar-or-lime-juice | [Sherry vinegar or lime juice](ref:ingredient/sherry-vinegar) | 10 g | 2.00% | 10 g, adjusted to taste |
+| sherry-vinegar-or-lime-juice | [Sherry vinegar or lime juice](ref:ingredient/sherry-vinegar) | 10 g | 2.00% | Or use [lime juice](ref:ingredient/lime-juice). Adjust to taste. |
 | final-salt-adjustment | [Final salt adjustment](ref:ingredient/salt) | As needed | — | To taste |
-
-### Phase Outputs Used
-
-| Phase Output | Use |
-| --- | --- |
-| Drained black beans | Use all of `beans`. |
-| Reserved bean liquor | Use as much as needed of `liquor`. |
-| Fork-tender beef in sauce | Use all of `braise`. |
 
 ### Method
 
@@ -171,6 +173,14 @@ Timing depends on bean age and cooker pressure. Published starting ranges for so
 3. Stir in chocolate until melted.
 4. Stir in vinegar or lime juice, then adjust salt and acidity.
 5. Rest off heat for 10 min before serving.
+
+### Phase Outputs Used
+
+| Phase Output | Use |
+| --- | --- |
+| Drained black beans | Use all of `beans`. |
+| Reserved bean liquor | Use as much as needed of `liquor`. |
+| Fork-tender beef in sauce | Use all of `braise`. |
 
 ## FAILURE MODES
 
