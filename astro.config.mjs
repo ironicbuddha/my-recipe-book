@@ -5,6 +5,13 @@ import { publisherRedirects, retirementRedirects } from './src/lib/library.ts';
 
 // https://astro.build/config
 export default defineConfig({
+  image: {
+    remotePatterns: [{
+      protocol: 'https',
+      hostname: 'github.com',
+      pathname: '/user-attachments/assets/364fc95d-a2df-4e1b-93d1-868bb2f789ce',
+    }],
+  },
   build: { redirects: true },
   redirects: {
     ...publisherRedirects(),
