@@ -873,7 +873,12 @@ function readPromotions(
         `${relativePath}: Promotion requires accepting Curator, date, Rationale, and Known Shortcomings`,
       );
     }
-    if (record.supportingExperiments.length === 0) {
+    // The requester waived trial evidence only for issue 61's first version.
+    const hasIssue61Waiver =
+      record.recipe === 'recipe/oven-braised-beef-chilli-with-black-beans' &&
+      record.version === 1 &&
+      source.data.trial_waiver === 'issue-61';
+    if (record.supportingExperiments.length === 0 && !hasIssue61Waiver) {
       diagnostics.push(
         `${relativePath}: Promotion requires supporting Completed Experiments`,
       );
