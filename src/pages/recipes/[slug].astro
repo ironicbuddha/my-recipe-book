@@ -35,7 +35,7 @@ const { presentation, recipe } = Astro.props;
 const attachmentHero = recipe.identity === 'recipe/oven-braised-beef-chilli-with-black-beans'
   ? 'https://github.com/user-attachments/assets/364fc95d-a2df-4e1b-93d1-868bb2f789ce'
   : undefined;
-const heroImage = heroBySlug[recipe.heroImageKey] ?? attachmentHero;
+const heroImage = heroBySlug[recipe.heroImageKey];
 const recipeUrl = new URL(Astro.url.pathname, Astro.site).toString();
 ---
 
@@ -48,11 +48,14 @@ const recipeUrl = new URL(Astro.url.pathname, Astro.site).toString();
     </div>
   </div>
   <article class="modernist-recipe">
-    {heroImage && (
+    {(heroImage || attachmentHero) && (
       <figure class="cooking-hero">
-        <Picture src={heroImage} {...(typeof heroImage === 'string' ? { width: 1344, height: 756 } : {})} alt={`Specimen photograph for ${recipe.title}`}
+        {heroImage ? <Picture src={heroImage} alt={`Specimen photograph for ${recipe.title}`}
           widths={[800, 1200, 1600]} sizes="(min-width: 1200px) 1100px, 100vw"
-          formats={['avif', 'webp']} loading="eager" decoding="async" />
+          formats={['avif', 'webp']} loading="eager" decoding="async" /> : (
+          <img src={attachmentHero} width="1344" height="756" loading="eager" decoding="async"
+            alt="Oven-braised beef chilli with whole black beans on a white plate" />
+        )}
       </figure>
     )}
     <header class="recipe-opening">
