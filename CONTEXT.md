@@ -51,7 +51,7 @@ _Avoid_: Merge, publish, successful Experiment
 
 **Promotion Record**:
 A durable record of a Curator's acceptance of an exact Recipe Version, naming
-the supporting Completed Experiments, Curator, acceptance date, and rationale,
+any supporting Completed Experiments, Curator, acceptance date, and rationale,
 including known shortcomings.
 _Avoid_: Experiment result, validation result, merge approval
 
@@ -181,17 +181,14 @@ _Avoid_: Alias, Culinary Reference, copied content
 - Only a **Curator** can perform **Promotion**
 - Content-contract evidence and Experiments may inform **Promotion**, but cannot
   perform it
-- **Promotion** requires at least one **Completed Experiment** whose primary
-  subject is the exact **Recipe Draft**
+- A **Curator** may promote an untested **Recipe Draft**
 - Every future **Promotion** requires a **Promotion Record** matching the exact
   Recipe Version accepted
-- **Promotion** requires complete evidence targeting the exact Recipe Draft,
-  but does not require a successful experimental outcome; the **Curator** judges
-  culinary acceptability and records that judgment in the **Promotion Record**
+- Each **Completed Experiment** cited in a **Promotion Record** must target the
+  exact whole Recipe Draft. The **Curator** judges culinary acceptability and
+  records that judgment in the **Promotion Record**
 - After a **Completed Experiment** targets a Recipe Draft or an Ingredient Use
   within it, any **Culinary Change** creates a new Recipe Draft version
-- A **Completed Experiment** targeting an Ingredient Use does not satisfy the
-  whole-Recipe-Draft evidence requirement for **Promotion**
 - Editorial corrections do not create a new **Recipe Version** or invalidate
   Experiment evidence
 - **Promotion** turns the previous Canonical Recipe into a **Superseded Recipe

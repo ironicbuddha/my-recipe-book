@@ -212,13 +212,12 @@ Fixture-only Curation record for retirement mechanics.
 }
 
 function promotionRecord(
-  supportingExperiments = '  - experiment/promotion-trial',
+  supportingExperiments = 'supporting_experiments: [experiment/promotion-trial]',
 ): string {
   return `---
 record_type: promotion
 recipe: recipe/singapore-chicken-rice
 version: 2
-supporting_experiments:
 ${supportingExperiments}
 accepted_by: "Fixture Curator"
 accepted_on: 2026-09-11
@@ -226,7 +225,7 @@ accepted_on: 2026-09-11
 
 ## Rationale
 
-The recorded result is acceptable despite the hypothesis outcome.
+The fixture Curator accepts this exact formulation for publication.
 
 ## Known Shortcomings
 
@@ -914,7 +913,7 @@ The Curator reviewed the evidence and retired this Candidate.
     );
   });
 
-  it('admits an exact Curator Promotion only with a prior draft, matching whole-Recipe evidence, and preserved predecessor', () => {
+  it('publishes an exact Curator-approved draft without a trial and preserves its predecessor', () => {
     const previousRoot = copyPilotLibrary();
     const draftPath = path.join(
       previousRoot,
@@ -935,11 +934,24 @@ The Curator reviewed the evidence and retired this Candidate.
     );
     const root = copyPilotLibrary();
     preparePromotionTransition(root);
+    fs.unlinkSync(
+      path.join(root, 'experiments/2026-09-11 - Promotion trial.md'),
+    );
+    writePromotion(root, promotionRecord('supporting_experiments: []'));
 
     const result = validate(root, previousRoot);
 
     expect(result.status).toBe(0);
+    writePromotion(root, promotionRecord(''));
     expect(build(root, previousRoot).status).toBe(0);
+    expect(
+      fs.existsSync(
+        path.join(
+          process.cwd(),
+          'dist/recipes/singapore-chicken-rice/index.html',
+        ),
+      ),
+    ).toBe(true);
     expect(
       fs.existsSync(
         path.join(
@@ -1215,7 +1227,7 @@ The Curator reviewed the evidence and retired this Candidate.
 record_type: not-promotion
 recipe: ingredient/not-a-recipe
 version: 0
-supporting_experiments: []
+supporting_experiments: invalid
 ---
 `,
     );
@@ -1244,7 +1256,7 @@ supporting_experiments: []
       'Promotion requires accepting Curator, date, Rationale, and Known Shortcomings',
     );
     expect(result.stderr).toContain(
-      'Promotion requires supporting Completed Experiments',
+      'supporting_experiments must be a list of Experiment identities',
     );
     expect(result.stderr).toContain(
       'multiple Promotion Records admit recipe/singapore-chicken-rice@2',

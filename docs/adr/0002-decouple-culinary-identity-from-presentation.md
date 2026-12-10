@@ -108,7 +108,8 @@ Completion freezes the primary-subject reference, hypothesis, procedure,
 results, and decision. The reference never follows the current Canonical Recipe.
 Once a Completed Experiment targets a Recipe Draft or an Ingredient Use within
 it, any Culinary Change requires a new Recipe Draft version. An Ingredient Use
-trial does not satisfy the whole-Recipe-Draft evidence requirement for Promotion.
+trial records evidence about that use. Optional trials cited in a Promotion
+Record must target the whole Recipe Draft.
 
 A Completed Experiment may publish even when its subject is a Recipe Draft.
 The unpublished subject renders as plain text identifying its exact version and

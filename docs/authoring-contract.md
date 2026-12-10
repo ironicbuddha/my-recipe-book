@@ -329,10 +329,11 @@ Do not change the original's frozen evidence. An ordinary repeat omits
 
 ## Promotion and Recipe history
 
-Only a Curator promotes. The Promotion Record must name the exact whole Recipe
-Version, at least one supporting Completed Experiment whose exact primary
-subject is that version, the accepting Curator, date, rationale, and known
-shortcomings:
+Only a Curator promotes. A Curator may accept an untested Recipe for publication.
+Record the exact Recipe Version, accepting Curator, date, rationale, and known
+shortcomings. Omit `supporting_experiments` or use an empty list if there are
+no trials to cite. Each cited Completed Experiment must target that exact whole
+Recipe Version as its primary subject.
 
 ```yaml
 record_type: promotion

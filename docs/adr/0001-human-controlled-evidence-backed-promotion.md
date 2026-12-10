@@ -1,5 +1,11 @@
 # Keep Recipe Promotion Human-Controlled and Evidence-Backed
 
+**Amended 2026-12-10.** A Curator may approve an untested Recipe for publication.
+This supersedes the mandatory Experiment gate described in the original decision
+below. The exact-version acceptance record is still required for new Promotions.
+Each Experiment cited in that record must be complete and target that whole
+Recipe Version. See the [current authoring contract](../authoring-contract.md#promotion-and-recipe-history).
+
 A Recipe Draft becomes the Canonical Recipe only through explicit Curator
 acceptance and only when at least one Completed Experiment targets that exact
 draft version. Validation and experimental outcomes inform Promotion but cannot
