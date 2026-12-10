@@ -32,6 +32,21 @@ choices.
   relevant templates and human Curator decisions. Do not fabricate acceptance,
   experimental evidence, or Curation.
 
+## Recipe hero image prompts
+
+Use the house style for every recipe hero prompt. Start with the recipe's
+reviewed prompt in [the publisher prompt library](publisher/recipe-image-prompts/README.md)
+when available. Otherwise, use the style rules in
+[the prompt generator](scripts/hero-prompt.ts). For a canonical recipe,
+`pnpm hero-prompt <recipe-key>` prints a starting prompt.
+
+Use the recipe and issue brief for ingredients, texture, doneness and garnish.
+Adapt supplied prompts to the house composition unless the user explicitly
+requests a style exception. Centre one finished serving in a horizontal 3:2
+frame on a white or pale-grey surface, with flat studio light, crisp focus
+and restrained colours. Use the [house reference image](src/assets/recipes/_reference.png)
+for lighting and visual treatment when the generator supports image references.
+
 ## Naming and layout
 
 - Recipes: `YYYY-MM-DD - Dish Name.md`
