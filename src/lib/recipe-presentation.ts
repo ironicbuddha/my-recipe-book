@@ -1,5 +1,7 @@
-import MarkdownIt from 'markdown-it';
-import type Token from 'markdown-it/lib/token.mjs';
+import MarkdownIt, {
+  type MarkdownIt as MarkdownParser,
+  type Token,
+} from 'markdown-it';
 import { phaseHeadingId, renderContent, type CulinaryLibrary } from './library';
 
 export type IngredientUse = {
@@ -157,7 +159,7 @@ export function projectRecipe(
 function ingredientNote(
   label: string,
   note: string,
-  parser: MarkdownIt,
+  parser: MarkdownParser,
 ): string {
   const labelText =
     parser
